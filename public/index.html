@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Action figures colecionáveis. Compra segura pelos anúncios oficiais no Mercado Livre.">
+  <meta name="theme-color" content="#0d0c0b">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vitrine de action figures">
+  <meta property="og:title" content="Vitrine de action figures">
+  <meta property="og:description" content="Action figures colecionáveis. Compra segura pelos anúncios oficiais no Mercado Livre.">
+  <meta property="og:image" content="/img/og-imagem.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Boneco em pixel art e o texto Action figures colecionáveis">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Vitrine de action figures</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/vitrine.css">
+</head>
+<body data-pagina="inicio">
+  <div class="pagina">
+    <header class="topo">
+      <div class="topo-barra">
+        <a class="logo" href="./">
+          <span class="logo-texto">[NOME DA LOJA]</span>
+        </a>
+        <nav class="scroll menu" aria-label="Menu principal">
+          <a class="nav on" href="./" aria-current="page">Início</a>
+          <a class="nav" href="catalogo.html">Catálogo</a>
+          <a class="nav" href="sobre.html">Sobre</a>
+          <a class="nav" href="contato.html">Contato</a>
+        </nav>
+        <div class="search busca" role="search">
+          <svg class="busca-lupa" viewBox="0 0 7 7" width="14" height="14" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+            <path d="M1 0h3v1h-3zM0 1h1v3h-1zM4 1h1v3h-1zM1 4h3v1h-3zM4 4h1v1h-1zM5 5h1v1h-1zM6 6h1v1h-1z" />
+          </svg>
+          <label class="sr-only" for="q">Buscar personagem</label>
+          <input id="q" type="search" placeholder="Buscar…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugestoes">
+          <button class="busca-limpar" type="button" aria-label="Limpar busca" hidden>
+            <svg viewBox="0 0 5 5" width="10" height="10" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+              <path d="M0 0h1v1h-1zM4 0h1v1h-1zM1 1h1v1h-1zM3 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1z" />
+            </svg>
+          </button>
+          <button class="busca-ir" type="button" aria-label="Buscar">
+            <span class="tri"></span>
+          </button>
+          <ul class="busca-sugestoes" id="sugestoes" role="listbox" aria-label="Sugestões de busca" hidden></ul>
+        </div>
+      </div>
+      <div class="categorias">
+        <div class="categorias-barra">
+          <span class="categorias-rotulo">Categorias</span>
+          <div class="scroll categorias-lista">
+            <a class="tab on" href="catalogo.html" data-icone="grade">
+              <svg class="icone" viewBox="0 0 7 7" width="14" height="14" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+                <path d="M0 0h3v1h-3zM4 0h3v1h-3z
+                         M0 1h3v1h-3zM4 1h3v1h-3z
+                         M0 2h3v1h-3zM4 2h3v1h-3z
+                         M0 4h3v1h-3zM4 4h3v1h-3z
+                         M0 5h3v1h-3zM4 5h3v1h-3z
+                         M0 6h3v1h-3zM4 6h3v1h-3z" />
+              </svg>
+              <span>Todos</span>
+            </a>
+            <a class="tab" href="catalogo.html?categoria=anime" data-icone="espada">
+              <svg class="icone" viewBox="0 0 7 7" width="14" height="14" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+                <path d="M6 0h1v1h-1z
+                         M5 1h2v1h-2z
+                         M4 2h2v1h-2z
+                         M0 3h1v1h-1zM3 3h2v1h-2z
+                         M1 4h4v1h-4z
+                         M2 5h2v1h-2z
+                         M0 6h2v1h-2zM3 6h1v1h-1z" />
+              </svg>
+              <span>Anime</span>
+            </a>
+            <a class="tab" href="catalogo.html?categoria=games" data-icone="controle">
+              <svg class="icone" viewBox="0 0 7 5" width="14" height="10" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+                <path d="M2 0h3v1h-3z
+                         M0 1h7v1h-7z
+                         M0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1z
+                         M0 3h7v1h-7z
+                         M1 4h2v1h-2zM4 4h2v1h-2z" />
+              </svg>
+              <span>Games</span>
+            </a>
+            <a class="tab" href="catalogo.html?categoria=filmes" data-icone="filme">
+              <svg class="icone" viewBox="0 0 7 7" width="14" height="14" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+                <path d="M0 0h7v1h-7z
+                         M0 1h1v1h-1zM2 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1z
+                         M0 2h7v1h-7z
+                         M0 3h1v1h-1zM6 3h1v1h-1z
+                         M0 4h1v1h-1zM6 4h1v1h-1z
+                         M0 5h1v1h-1zM6 5h1v1h-1z
+                         M0 6h7v1h-7z" />
+              </svg>
+              <span>Filmes</span>
+            </a>
+            <a class="tab" href="catalogo.html?categoria=hq" data-icone="balao">
+              <svg class="icone" viewBox="0 0 7 6" width="14" height="12" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+                <path d="M0 0h7v1h-7z
+                         M0 1h1v1h-1zM6 1h1v1h-1z
+                         M0 2h1v1h-1zM6 2h1v1h-1z
+                         M0 3h7v1h-7z
+                         M2 4h2v1h-2z
+                         M3 5h1v1h-1z" />
+              </svg>
+              <span>HQ</span>
+            </a>
+            <a class="tab" href="catalogo.html?categoria=colecionaveis" data-icone="estrela">
+              <svg class="icone" viewBox="0 0 7 7" width="14" height="14" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+                <path d="M3 0h1v1h-1z
+                         M3 1h1v1h-1z
+                         M0 2h7v1h-7z
+                         M1 3h5v1h-5z
+                         M2 4h3v1h-3z
+                         M1 5h2v1h-2zM4 5h2v1h-2z
+                         M0 6h2v1h-2zM5 6h2v1h-2z" />
+              </svg>
+              <span>Colecionáveis</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <section class="abertura" aria-labelledby="abertura-titulo">
+      <div class="abertura-in">
+        <div class="abertura-texto">
+          <h1 class="px abertura-titulo" id="abertura-titulo">ACTION FIGURES COLECIONÁVEIS</h1>
+          <p class="abertura-sub">Encontre a sua figure e compre com segurança pelos anúncios oficiais.</p>
+          <div class="abertura-acoes">
+            <a class="btn" href="catalogo.html">Ver catálogo</a>
+            <a class="btn btn-sec" href="contato.html">Encomendar</a>
+          </div>
+        </div>
+        <ul class="selos">
+          <li class="selo">
+            <svg viewBox="0 0 7 7" width="18" height="18" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+              <path d="M1 0h5v1h-5zM0 1h7v3h-7zM1 4h5v1h-5zM2 5h3v1h-3zM3 6h1v1h-1z" />
+            </svg>
+            <span><strong>Compra segura</strong> <span class="selo-resto">nos anúncios oficiais</span></span>
+          </li>
+          <li class="selo">
+            <svg viewBox="0 0 7 7" width="18" height="18" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+              <path d="M0 1h7v1h-7zM0 2h1v4h-1zM6 2h1v4h-1zM0 6h7v1h-7zM3 2h1v2h-1z" />
+            </svg>
+            <span><strong>Envio pela plataforma</strong> <span class="selo-resto">Mercado Livre ou Shopee</span></span>
+          </li>
+          <li class="selo">
+            <svg viewBox="0 0 7 7" width="18" height="18" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+              <path d="M3 0h1v1h-1zM3 1h1v1h-1zM0 2h7v1h-7zM1 3h5v1h-5zM2 4h3v1h-3zM1 5h2v1h-2zM4 5h2v1h-2zM0 6h2v1h-2zM5 6h2v1h-2z" />
+            </svg>
+            <span><strong>Personalizadas</strong> <span class="selo-resto">sob encomenda</span></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="destaques" aria-label="Mais vendidas" hidden>
+      <div class="frame">
+        <div class="fin">
+          <div class="destaques-topo">
+            <div class="destaques-ceu">
+              <svg class="ceu" viewBox="0 0 240 14" preserveAspectRatio="xMaxYMax slice" shape-rendering="crispEdges" aria-hidden="true">
+                <path fill="#17201b" d="M101 4h5v1h-5zM193 4h8v1h-8z
+                         M6 5h9v1h-9zM34 5h7v1h-7zM98 5h12v1h-12zM190 5h14v1h-14z
+                         M3 6h17v1h-17zM29 6h15v1h-15zM95 6h19v1h-19zM127 6h9v1h-9zM188 6h19v1h-19z
+                         M0 7h47v1h-47zM93 7h46v1h-46zM165 7h5v1h-5zM185 7h25v1h-25zM220 7h11v1h-11z
+                         M0 8h49v1h-49zM67 8h11v1h-11zM90 8h51v1h-51zM160 8h18v1h-18zM179 8h55v1h-55z
+                         M0 9h51v1h-51zM63 9h81v1h-81zM158 9h79v1h-79z
+                         M13 10h42v1h-42zM70 10h41v1h-41zM126 10h21v1h-21zM158 10h10v1h-10zM183 10h41v1h-41zM239 10h1v1h-1z
+                         M20 11h28v1h-28zM76 11h29v1h-29zM133 11h17v1h-17zM152 11h1v1h-1zM155 11h1v1h-1zM158 11h3v1h-3zM189 11h29v1h-29z" />
+                <path fill="#0b0b0a" d="M150 8h1v1h-1zM152 8h1v1h-1zM155 8h1v1h-1zM157 8h1v1h-1z
+                         M150 9h8v1h-8z
+                         M0 10h13v1h-13zM55 10h15v1h-15zM111 10h15v1h-15zM150 10h8v1h-8zM168 10h15v1h-15zM224 10h15v1h-15z
+                         M0 11h20v1h-20zM48 11h28v1h-28zM105 11h28v1h-28zM150 11h2v1h-2zM153 11h2v1h-2zM156 11h2v1h-2zM161 11h28v1h-28zM218 11h22v1h-22z
+                         M0 12h26v1h-26zM41 12h42v1h-42zM98 12h41v1h-41zM150 12h2v1h-2zM153 12h43v1h-43zM211 12h29v1h-29z
+                         M0 13h240v1h-240z" />
+                <path fill="#cdbf9f" d="M209 1h2v1h-2z
+                         M208 2h4v1h-4z
+                         M208 3h4v1h-4z
+                         M209 4h2v1h-2z" />
+                <rect class="star s1" x="15" y="0" width="1" height="1" fill="#d9ccb0" />
+                <rect class="star s1" x="225" y="1" width="1" height="1" fill="#d9ccb0" />
+                <rect class="star s1" x="114" y="2" width="1" height="1" fill="#d9ccb0" />
+                <rect class="star s1" x="181" y="2" width="1" height="1" fill="#d9ccb0" />
+                <rect class="star s1" x="23" y="4" width="1" height="1" fill="#d9ccb0" />
+                <rect class="star s1" x="212" y="4" width="1" height="1" fill="#d9ccb0" />
+                <rect class="star s1" x="144" y="6" width="1" height="1" fill="#d9ccb0" />
+                <rect class="star s2" x="127" y="0" width="1" height="1" fill="#d9ccb0" />
+                <rect class="star s2" x="194" y="1" width="1" height="1" fill="#d9ccb0" />
+                <rect class="star s2" x="83" y="3" width="1" height="1" fill="#d9ccb0" />
+                <rect class="star s2" x="115" y="4" width="1" height="1" fill="#d9ccb0" />
+                <rect class="star s2" x="221" y="4" width="1" height="1" fill="#d9ccb0" />
+                <rect class="star s2" x="153" y="10" width="1" height="1" fill="#e0b84f" />
+                <rect class="star s3" x="73" y="0" width="1" height="1" fill="#d9ccb0" />
+                <rect class="star s3" x="162" y="0" width="1" height="1" fill="#d9ccb0" />
+                <rect class="star s3" x="48" y="1" width="1" height="1" fill="#d9ccb0" />
+                <rect class="star s3" x="203" y="1" width="1" height="1" fill="#d9ccb0" />
+                <rect class="star s3" x="215" y="1" width="1" height="1" fill="#d9ccb0" />
+                <rect class="star s3" x="21" y="3" width="1" height="1" fill="#d9ccb0" />
+                <rect class="star s3" x="71" y="3" width="1" height="1" fill="#d9ccb0" />
+                <rect class="star s3" x="101" y="3" width="1" height="1" fill="#d9ccb0" />
+                <rect class="star s3" x="40" y="4" width="1" height="1" fill="#d9ccb0" />
+                <rect class="star s3" x="189" y="4" width="1" height="1" fill="#d9ccb0" />
+                <rect class="star s3" x="59" y="5" width="1" height="1" fill="#d9ccb0" />
+                <rect class="star s3" x="121" y="5" width="1" height="1" fill="#d9ccb0" />
+                <rect class="star s3" x="238" y="6" width="1" height="1" fill="#d9ccb0" />
+              </svg>
+            </div>
+            <div class="destaques-cabecalho">
+              <h2 class="px destaques-titulo">MAIS VENDIDAS</h2>
+            </div>
+          </div>
+          <div class="carrossel">
+          <button class="arrow carrossel-seta ant" type="button" data-move="-1" aria-label="Anterior">
+            <span class="tri l"></span>
+          </button>
+          <div class="track destaques-lista" tabindex="0" role="region" aria-label="Lista de mais vendidas"></div>
+          <button class="arrow carrossel-seta prox" type="button" data-move="1" aria-label="Próximo">
+            <span class="tri"></span>
+          </button>
+          </div>
+          <div class="carrossel-pontos" role="group" aria-label="Escolher produto do carrossel"></div>
+        </div>
+      </div>
+    </section>
+    <main class="catalogo" id="catalogo">
+      <div class="hd">
+        <h2 class="px catalogo-titulo">CATÁLOGO</h2>
+      </div>
+      <div class="catalogo-grade"></div>
+      <section class="convite sem-produtos frame" aria-label="Fale com a gente" hidden>
+        <div class="fin convite-in">
+          <p class="convite-texto"><strong>Ainda não há produtos na vitrine.</strong> Fale com a gente: podemos conseguir ou personalizar a sua figure.</p>
+          <a class="btn convite-whatsapp" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+        </div>
+      </section>
+    </main>
+    <footer class="rodape">
+      <div class="rodape-grade">
+        <div class="rodape-loja">
+          <span class="fh rodape-nome">[NOME DA LOJA]</span>
+          <p class="rodape-texto">Vitrine de action figures colecionáveis.</p>
+          <p class="rodape-contato">Sao Paulo, SP<br>[E-MAIL DA LOJA]<br>[WHATSAPP]</p>
+        </div>
+        <div class="rodape-links">
+          <span class="fh">Marketplaces</span>
+          <a class="flink">Mercado Livre — [LINK DA LOJA]</a>
+          <a class="flink">[OUTRO MARKETPLACE] — [LINK DA LOJA]</a>
+        </div>
+        <div class="aviso">
+          <span class="fh aviso-titulo">Canais oficiais</span>
+          <p class="aviso-texto">As vendas acontecem somente pelos anúncios nos marketplaces acima. Não negociamos pagamentos fora dessas plataformas.</p>
+          <p class="aviso-texto">Nossa única conta no Mercado Livre é <strong class="aviso-conta">[CONTA OFICIAL NO ML]</strong>. Desconfie de perfis com nome parecido e confira o vendedor antes de comprar.</p>
+        </div>
+      </div>
+      <div class="rodape-copy">© [ANO] [NOME DA LOJA]. Todos os direitos reservados.</div>
+    </footer>
+  </div>
+
+  <script src="assets/js/carrossel.js"></script>
+  <script src="assets/js/validar-url.js"></script>
+  <script src="assets/js/links.js"></script>
+  <script src="assets/js/dados.js"></script>
+  <script src="assets/js/comum.js"></script>
+  <script src="assets/js/loja.js"></script>
+  <script src="assets/js/produtos.js"></script>
+  <script src="assets/js/categorias.js"></script>
+  <script src="assets/js/busca.js"></script>
+</body>
+</html>

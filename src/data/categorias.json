@@ -1,0 +1,46 @@
+{
+  "categorias": [
+    {
+      "slug": "dragon-ball",
+      "nome": "Dragon Ball",
+      "icone": "espada",
+      "ordem": 1,
+      "visivel": true
+    },
+    {
+      "slug": "anime",
+      "nome": "Anime",
+      "icone": "espada",
+      "ordem": 2,
+      "visivel": true
+    },
+    {
+      "slug": "games",
+      "nome": "Games",
+      "icone": "controle",
+      "ordem": 3,
+      "visivel": true
+    },
+    {
+      "slug": "filmes",
+      "nome": "Filmes",
+      "icone": "filme",
+      "ordem": 4,
+      "visivel": true
+    },
+    {
+      "slug": "hq",
+      "nome": "HQ",
+      "icone": "balao",
+      "ordem": 5,
+      "visivel": true
+    },
+    {
+      "slug": "colecionaveis",
+      "nome": "Colecionáveis",
+      "icone": "estrela",
+      "ordem": 6,
+      "visivel": true
+    }
+  ]
+}

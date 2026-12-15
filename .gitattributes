@@ -1,0 +1,4 @@
+package-lock.json -linguist-generated
+
+# Git hooks are sh scripts: they need LF line endings on every OS.
+.githooks/* text eol=lf

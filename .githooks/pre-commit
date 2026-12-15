@@ -1,0 +1,25 @@
+#!/bin/sh
+# Blocks commits that contain secrets (gitleaks). Enable once per clone: git config core.hooksPath .githooks
+GITLEAKS=""
+if command -v gitleaks >/dev/null 2>&1; then
+  GITLEAKS="gitleaks"
+elif [ -n "$LOCALAPPDATA" ]; then
+  BASE="$LOCALAPPDATA"
+  command -v cygpath >/dev/null 2>&1 && BASE="$(cygpath -u "$LOCALAPPDATA")"
+  for f in "$BASE"/Microsoft/WinGet/Packages/Gitleaks.Gitleaks_*/gitleaks.exe; do
+    [ -x "$f" ] && GITLEAKS="$f" && break
+  done
+fi
+if [ -z "$GITLEAKS" ]; then
+  echo "✖ gitleaks não encontrado: o commit foi bloqueado por segurança." >&2
+  echo "  Instale com:  winget install Gitleaks.Gitleaks" >&2
+  exit 1
+fi
+
+"$GITLEAKS" git --pre-commit --staged --redact --no-banner --verbose
+status=$?
+if [ "$status" -ne 0 ]; then
+  echo "✖ Commit bloqueado: o gitleaks encontrou um possível segredo nos arquivos preparados (veja acima)." >&2
+  echo "  Tire o segredo do arquivo (use .env, .dev.vars ou 'wrangler secret put') e tente de novo." >&2
+fi
+exit "$status"

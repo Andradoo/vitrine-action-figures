@@ -1,0 +1,215 @@
+# yaml-language-server: $schema=https://cdn.jsdelivr.net/npm/@sveltia/cms@5.7.6/schema/sveltia-cms.json
+
+# Replace COLOQUE-O-WORKER-AQUI with the sveltia-cms-auth Worker URL, here and in public/_headers (connect-src). See docs/painel.md.
+backend:
+  name: github
+  repo: Andradoo/Security-Web-Site-
+  branch: main
+  base_url: https://COLOQUE-O-WORKER-AQUI
+
+media_folder: public/img/produtos
+public_folder: /img/produtos
+
+media_libraries:
+  all:
+    max_file_size: 5000000
+    slugify_filename: true
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 1600
+        height: 1600
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: '-'
+
+collections:
+  - name: produtos
+    label: Produtos
+    files:
+      - name: produtos
+        label: Produtos
+        file: src/data/produtos.json
+        fields:
+          - name: produtos
+            label: Produtos
+            label_singular: produto
+            widget: list
+            root: true
+            summary: '{{fields.nome}}'
+            fields:
+              - name: id
+                label: Identificador
+                widget: string
+                hint: 'Único e fixo. Letras minúsculas sem acento, números e hífen (ex.: goku-ssj).'
+                pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Use só letras minúsculas sem acento, números e hífen.']
+              - name: nome
+                label: Nome
+                widget: string
+              - name: descricao
+                label: Descrição
+                widget: text
+                required: false
+              - name: preco
+                label: Preço (R$)
+                widget: number
+                value_type: float
+                min: 0
+                max: 1000000
+                step: 0.01
+                required: false
+              - name: categoria
+                label: Categoria
+                widget: relation
+                collection: loja
+                file: categorias
+                value_field: '{{categorias.*.slug}}'
+                display_fields: ['{{categorias.*.nome}}']
+                search_fields: ['{{categorias.*.nome}}']
+                required: false
+                hint: 'Para criar uma categoria nova: Loja e categorias → Categorias.'
+              - name: imagem
+                label: Foto
+                widget: image
+                accept: 'image/webp,image/jpeg,image/png'
+                choose_url: false
+                hint: 'JPG, PNG ou WebP (SVG não é aceito). Vira WebP no envio.'
+                pattern: ['^/img/produtos/[a-z0-9][a-z0-9._~-]*\.(webp|jpe?g|png)$', 'Use uma foto .webp, .jpg, .jpeg ou .png enviada pelo painel (SVG não é aceito).']
+              - name: link
+                label: Link do anúncio
+                widget: string
+                hint: 'Link completo do anúncio no Mercado Livre (https://...). Link curto não é aceito.'
+                pattern: ['^https://(www\.|produto\.)?mercadolivre\.com\.br([/?#][^\s\\@]*)?$', 'Precisa ser um link https do mercadolivre.com.br, sem usuário, senha ou porta.']
+              - name: publicado
+                label: Publicado no site
+                widget: boolean
+                default: true
+              - name: destaque
+                label: Mostrar no carrossel "Mais vendidas"
+                widget: boolean
+                default: false
+              - name: personalizado
+                label: Sugerir quando a busca não achar nada
+                widget: boolean
+                default: false
+                hint: 'Marque em UM produto (ex.: boneco personalizado). Quem buscar um personagem que não existe no site vê este produto.'
+              - name: ordem
+                label: Ordem
+                widget: number
+                value_type: int
+                min: 0
+                max: 99999
+                required: false
+                hint: 'Menor aparece primeiro. Vazio: vai para o fim.'
+
+  - name: loja
+    label: Loja e categorias
+    files:
+      - name: loja
+        label: Loja (nome, sobre, contato e rodapé)
+        file: src/data/loja.json
+        fields:
+          - name: nome
+            label: Nome da loja
+            widget: string
+            hint: 'Aparece no topo, no título da aba e no rodapé.'
+          - name: descricao
+            label: Descrição (rodapé)
+            widget: text
+            required: false
+          - name: sobre
+            label: Texto da página "Sobre"
+            widget: text
+            required: false
+            hint: 'Deixe uma linha em branco entre os parágrafos. Vazio: a página mostra a descrição do rodapé.'
+          - name: contaMercadoLivre
+            label: Conta oficial no Mercado Livre
+            widget: string
+            required: false
+            hint: 'Nome exato da conta. Aparece no aviso "Canais oficiais" do rodapé.'
+          - name: linkMercadoLivre
+            label: Link da loja no Mercado Livre
+            widget: string
+            required: false
+            pattern: ['^https://(www\.|produto\.)?mercadolivre\.com\.br([/?#]|$)', 'Precisa ser um link https do mercadolivre.com.br.']
+          - name: linkShopee
+            label: Link da loja na Shopee
+            widget: string
+            required: false
+            pattern: ['^https://(www\.)?shopee\.com\.br([/?#]|$)', 'Precisa ser um link https do shopee.com.br.']
+          - name: contato
+            label: Contato
+            widget: object
+            required: false
+            hint: 'Aparece na página "Contato", no rodapé e nos botões "Falar no WhatsApp". Campo vazio não aparece.'
+            fields:
+              - name: whatsapp
+                label: WhatsApp
+                widget: string
+                required: false
+                hint: 'Só números: DDI + DDD + número, sem +, espaço ou hífen (ex.: 5511912345678). O site mostra formatado. Vazio = sem botão do WhatsApp.'
+                pattern: ['^[1-9][0-9]{7,14}$', 'Use só números, com DDI e DDD, sem + nem espaços (ex.: 5511912345678).']
+              - name: email
+                label: E-mail
+                widget: string
+                required: false
+                pattern: ['^[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$', 'Use um e-mail simples, ex.: contato@sualoja.com.br.']
+              - name: instagram
+                label: Instagram
+                widget: string
+                required: false
+                hint: 'Só o usuário (ex.: @sualoja), sem link.'
+                pattern: ['^@?[A-Za-z0-9._]{1,30}$', 'Use só o nome de usuário, ex.: @sualoja.']
+          - name: cidade
+            label: Cidade / UF
+            widget: string
+            required: false
+          - name: aviso
+            label: Aviso "Canais oficiais"
+            widget: text
+            required: false
+
+      - name: categorias
+        label: Categorias
+        file: src/data/categorias.json
+        fields:
+          - name: categorias
+            label: Categorias
+            label_singular: categoria
+            widget: list
+            summary: '{{fields.nome}}'
+            fields:
+              - name: slug
+                label: Identificador
+                widget: string
+                hint: 'Letras minúsculas sem acento, números e hífen (ex.: dragon-ball). Não mude depois de criada: os produtos usam este identificador.'
+                pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Use só letras minúsculas sem acento, números e hífen.']
+              - name: nome
+                label: Nome na aba
+                widget: string
+              - name: icone
+                label: Ícone
+                widget: select
+                default: estrela
+                options:
+                  - { label: Grade, value: grade }
+                  - { label: Espada, value: espada }
+                  - { label: Controle, value: controle }
+                  - { label: Filme, value: filme }
+                  - { label: Balão, value: balao }
+                  - { label: Estrela, value: estrela }
+              - name: ordem
+                label: Ordem
+                widget: number
+                value_type: int
+                min: 0
+                max: 9999
+                default: 10
+              - name: visivel
+                label: Mostrar no site
+                widget: boolean
+                default: true
+                hint: 'A aba só aparece se a categoria tiver produto publicado.'

@@ -1,0 +1,41 @@
+[
+  {
+    "id": "goku-super-saiyajin",
+    "nome": "Goku Super Saiyajin — Action Figure 18 cm",
+    "descricao": "Articulada, com base e mãos extras.",
+    "preco": 249.9,
+    "categoria": "dragon-ball",
+    "imagem": "/img/produtos/goku-super-saiyajin.webp",
+    "link": "https://www.mercadolivre.com.br/jm/search?as_word=action+figure+goku",
+    "destaque": true,
+    "personalizado": false,
+    "publicado": true,
+    "ordem": 1
+  },
+  {
+    "id": "mario",
+    "nome": "Mario — Action Figure 12 cm",
+    "descricao": "Com acessórios e base.",
+    "preco": 179.9,
+    "categoria": "games",
+    "imagem": "/img/produtos/mario.webp",
+    "link": "https://www.mercadolivre.com.br/jm/search?as_word=action+figure+mario",
+    "destaque": true,
+    "personalizado": false,
+    "publicado": true,
+    "ordem": 2
+  },
+  {
+    "id": "batman",
+    "nome": "Batman — Action Figure 15 cm",
+    "descricao": "Capa de tecido e acessórios.",
+    "preco": 199.9,
+    "categoria": "hq",
+    "imagem": "/img/produtos/batman.webp",
+    "link": "https://www.mercadolivre.com.br/jm/search?as_word=action+figure+batman",
+    "destaque": true,
+    "personalizado": false,
+    "publicado": true,
+    "ordem": 3
+  }
+]
